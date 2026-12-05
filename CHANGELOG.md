@@ -1,13 +1,49 @@
+## [0.2.7] - 2026-12-01
+
+### 🚀 Features
+
+- *(rbac)* Bind the per-controller manager roles
+
+### 🐛 Bug Fixes
+
+- *(manager)* Writable /tmp emptyDir + HOME=/tmp for the Deployment GitOps phase
+
+### 📚 Documentation
+
+- Standardize workflow header comments
+
+### ⚙️ Miscellaneous Tasks
+
+- Sync develop with main after release/v0.2.6
+- *(finalize)* Continue when the release pull request is already merged
+- Run the releaser in the release workflows
+- Sync develop with main
+- *(developer)* Run the developer bot at v0.0.8
+- Switch self-hosted runners to GitHub-hosted ubuntu-latest
+- Install cosign/ko/crane/syft/buf on hosted runners
+- *(ci)* Bump blanketops/environments-bots from 0.0.2 to 0.0.3
+- *(sync)* CRDs from environments-api main
+- *(ci)* Bump blanketops/environments-bots from 0.0.3 to 0.1.1
+- *(sync)* RBAC from environments-controller v0.6.8
+- *(dist)* Regenerate install.yaml
+- *(sync)* CRDs from environments-api v0.4.5
+- *(sync)* Refresh CRDs (printer columns + status subresource), pin controller v0.6.9
+- Switch personal account ntlaletsi70 -> blanketops org
+
+### ◀️ Revert
+
+- Restore self-hosted runners (billing blocks hosted runners)
 ## [0.2.6] - 2026-10-21
-
-### 💼 Other
-
-- Merge release/v0.2.6 into main
 
 ### ⚙️ Miscellaneous Tasks
 
 - Sync develop with main after release/v0.2.5
 - *(manager)* Pin controller v0.6.5 and update the version labels
+- *(release)* Update changelog for v0.2.6 (#56)
+
+### 💼 Other
+
+- Merge release/v0.2.6 into main
 ## [0.2.5] - 2026-10-21
 
 ### 🚀 Features
@@ -20,10 +56,6 @@
 - *(rbac)* Sync manager role for the GitHubEvent provider
 - *(manager)* Select the controller Deployment on stable labels only
 - Use the verbatim Apache-2.0 license text
-
-### 💼 Other
-
-- Merge release/v0.2.5 into main
 
 ### ⚙️ Miscellaneous Tasks
 
@@ -41,26 +73,26 @@
 - Land bot writes to main through pull requests
 - Sync develop with main
 - *(release)* Update changelog for v0.2.5 (#52)
-## [0.2.4] - 2026-08-23
 
 ### 💼 Other
 
-- Merge release/v0.2.4 into main
+- Merge release/v0.2.5 into main
+## [0.2.4] - 2026-08-23
 
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Update changelog for v0.2.3
 - Sync develop with main after release/v0.2.3
 - Bump sibling version labels to latest releases
+
+### 💼 Other
+
+- Merge release/v0.2.4 into main
 ## [0.2.3] - 2026-08-21
 
 ### 🐛 Bug Fixes
 
 - *(templates)* Move issue templates to the path GitHub actually reads
-
-### 💼 Other
-
-- Merge release/v0.2.3 into main
 
 ### ⚙️ Miscellaneous Tasks
 
@@ -72,6 +104,10 @@
 - *(ci)* Bump azure/setup-kubectl from 4 to 5
 - Bring issue/PR template fixes into main
 - Bump sibling version labels to latest releases
+
+### 💼 Other
+
+- Merge release/v0.2.3 into main
 ## [0.2.2] - 2026-08-20
 
 ### 📚 Documentation
@@ -96,52 +132,54 @@
 - Bring dependabot.yml into main (Dependabot reads config from default branch)
 ## [0.2.0] - 2026-08-19
 
-### 💼 Other
-
-- Merge release/v0.1.10 into main
-
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Update changelog for v0.1.9
 - Sync develop with main after release/v0.1.9
 - Bump component version annotations to latest releases
+
+### 💼 Other
+
+- Merge release/v0.1.10 into main
 ## [0.1.9] - 2026-07-20
 
 ### 🐛 Bug Fixes
 
 - Restore serviceaccounts/events.k8s.io RBAC rules
 
-### 💼 Other
-
-- Merge release/v0.1.9 into main
-
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Update changelog for v0.1.8
 - Sync develop with main after release/v0.1.8
+
+### 💼 Other
+
+- Merge release/v0.1.9 into main
 ## [0.1.8] - 2026-07-20
 
 ### 🐛 Bug Fixes
 
 - Normalize version labels and restore RBAC rule fix
 
-### 💼 Other
-
-- Merge release/v0.1.8 into main
-
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Update changelog for v0.1.6
 - Sync develop with main after release/v0.1.6
+
+### 💼 Other
+
+- Merge release/v0.1.8 into main
 ## [0.1.6] - 2026-07-19
+
+### ⚙️ Miscellaneous Tasks
+
+- Switch release workflows from PAT to GitHub App auth
+- Bump manifest versions and move image to blanketops registry
+- Sync develop with main after release/v0.1.5
 
 ### 💼 Other
 
 - Merge release/v0.1.6 into main
-
-### ⚙️ Miscellaneous Tasks
-
-- Sync develop with main after release/v0.1.5
 ## [0.1.5] - 2026-07-05
 
 ### ⚙️ Miscellaneous Tasks
@@ -150,12 +188,6 @@
 - Sync develop with main after release/v0.1.4
 ## [0.1.4] - 2026-07-05
 
-### 💼 Other
-
-- *(workflows)* Release workflow in release
-- Merge release/v0.1.4 into main
-- *(release)* Update
-
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Update changelog for v0.1.3
@@ -163,61 +195,72 @@
 - *(release)* Update changelog for v0.1.4
 - *(release)* Update changelog for v0.1.4
 - Sync develop with main after release/v0.1.4
-## [0.1.3] - 2026-04-27
 
 ### 💼 Other
 
-- *(workflows)* Release workflow redo completeley
-- Merge release/v0.1.3 into main
+- *(workflows)* Release workflow in release
+- Merge release/v0.1.4 into main
+- *(release)* Update
+## [0.1.3] - 2026-04-27
 
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Update changelog for v0.1.2
 - Sync develop with main after release/v0.1.2
+
+### 💼 Other
+
+- *(workflows)* Release workflow redo completeley
+- Merge release/v0.1.3 into main
 ## [0.1.2] - 2026-04-27
+
+### ⚙️ Miscellaneous Tasks
+
+- Sync develop with main after release/v0.1.1
 
 ### 💼 Other
 
 - *(workflows)* Release workflow blocked
 - Merge release/v0.1.2 into main
+## [0.1.1] - 2026-04-27
 
 ### ⚙️ Miscellaneous Tasks
 
-- Sync develop with main after release/v0.1.1
-## [0.1.1] - 2026-04-27
+- Sync develop with main after release/v0.1.0
 
 ### 💼 Other
 
 - *(workflows)* Artifacts download in release
 - Merge release/v0.1.1 into main
-
-### ⚙️ Miscellaneous Tasks
-
-- Sync develop with main after release/v0.1.0
 ## [0.1.0] - 2026-04-27
-
-### 💼 Other
-
-- *(workflows)* Artifacts location mess sort out?
-- Merge release/v0.1.0 into main
 
 ### ⚙️ Miscellaneous Tasks
 
 - Sync develop with main after release/v0.0.9
 - *(release)* Update changelog for v0.0.9
+
+### 💼 Other
+
+- *(workflows)* Artifacts location mess sort out?
+- Merge release/v0.1.0 into main
 ## [0.0.9] - 2026-04-27
+
+### ⚙️ Miscellaneous Tasks
+
+- Sync develop with main after release/v0.0.8
+- *(release)* Update changelog for v0.0.8
 
 ### 💼 Other
 
 - *(workflows)* Artifacts location mess sort out?
 - *(workflows)* Artifacts location mess sort out?
 - Merge release/v0.0.9 into main
+## [0.0.8] - 2026-04-27
 
 ### ⚙️ Miscellaneous Tasks
 
-- Sync develop with main after release/v0.0.8
-- *(release)* Update changelog for v0.0.8
-## [0.0.8] - 2026-04-27
+- *(release)* Update changelog for v0.0.7
+- Sync develop with main after release/v0.0.7
 
 ### 💼 Other
 
@@ -226,52 +269,47 @@
 - *(workflows)* Add release notes installer
 - *(workflows)* Add release to make workflow
 - Merge release/v0.0.8 into main
-
-### ⚙️ Miscellaneous Tasks
-
-- *(release)* Update changelog for v0.0.7
-- Sync develop with main after release/v0.0.7
 ## [0.0.7] - 2026-04-27
-
-### 💼 Other
-
-- Merge release/v0.0.7 into main
 
 ### ⚙️ Miscellaneous Tasks
 
 - Sync develop with main after release/v0.0.6
 - *(release)* Update changelog for v0.0.6
-## [0.0.6] - 2026-04-27
 
 ### 💼 Other
 
-- *(make)* Fix install deps required init
-- Merge release/v0.0.6 into main
+- Merge release/v0.0.7 into main
+## [0.0.6] - 2026-04-27
 
 ### ⚙️ Miscellaneous Tasks
 
 - Sync develop with main after release/v0.0.5
 - *(release)* Update changelog for v0.0.5
-## [0.0.5] - 2026-04-27
 
 ### 💼 Other
 
-- *(kustomization)* Fix crds resource location
-- Merge release/v0.0.5 into main
+- *(make)* Fix install deps required init
+- Merge release/v0.0.6 into main
+## [0.0.5] - 2026-04-27
 
 ### ⚙️ Miscellaneous Tasks
 
 - Sync develop with main after release/v0.0.4
 - *(release)* Update changelog for v0.0.4
-## [0.0.4] - 2026-04-27
 
 ### 💼 Other
 
-- Merge release/v0.0.4 into main
+- *(kustomization)* Fix crds resource location
+- Merge release/v0.0.5 into main
+## [0.0.4] - 2026-04-27
 
 ### ⚙️ Miscellaneous Tasks
 
 - *(release)* Update changelog for v0.0.3
+
+### 💼 Other
+
+- Merge release/v0.0.4 into main
 ## [0.0.3] - 2026-04-27
 
 ### 💼 Other
@@ -282,8 +320,3 @@
 ### 🚀 Features
 
 - Add GitHub Actions CI workflow and update RBAC roles for v0.0.1
-
-### ⚙️ Miscellaneous Tasks
-
-- Switch release workflows from PAT to GitHub App auth
-- Bump manifest versions and move image to blanketops registry
