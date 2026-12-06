@@ -1,3 +1,17 @@
+## [0.2.8] - 2026-12-06
+
+### 🐛 Bug Fixes
+
+- Add subresources.status to all CRDs for proper status updates
+- Add subresources.status to all CRDs for proper status updates
+
+### ⚙️ Miscellaneous Tasks
+
+- Sync develop with main after release/v0.2.7
+
+### 💼 Other
+
+- Merge release/v0.2.8 into main
 ## [0.2.7] - 2026-12-01
 
 ### 🚀 Features
@@ -29,6 +43,7 @@
 - *(sync)* CRDs from environments-api v0.4.5
 - *(sync)* Refresh CRDs (printer columns + status subresource), pin controller v0.6.9
 - Switch personal account ntlaletsi70 -> blanketops org
+- *(release)* Update changelog for v0.2.7 (#78)
 
 ### ◀️ Revert
 
