@@ -54,15 +54,11 @@ jobs:
     runs-on: self-hosted
     timeout-minutes: 30
     steps:
-      # ─────────────────────────────────────────────────────────────────────
-      # Source + toolchain
-      # ─────────────────────────────────────────────────────────────────────
       - name: Checkout tag
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
-      # make build-installer installs controller-gen/kustomize via Go.
+          
       - name: Ensure Go installed
         run: |
           GO_VERSION=$(grep '^go ' go.mod | awk '{print $2}')
@@ -87,9 +83,6 @@ jobs:
           fi
           git-cliff --version
 
-      # ─────────────────────────────────────────────────────────────────────
-      # Installer — built from the tagged commit, before switching to main
-      # ─────────────────────────────────────────────────────────────────────
       - name: Build installer
         run: make build-installer
 
@@ -127,9 +120,6 @@ jobs:
       - name: Stage signed provenance bundle
         run: cp "${{ steps.attest.outputs.bundle-path }}" "dist/install-${GITHUB_REF_NAME}.sigstore.json"
 
-      # ─────────────────────────────────────────────────────────────────────
-      # Release notes — finalize-release.yml already updated main
-      # ─────────────────────────────────────────────────────────────────────
       - name: Checkout main
         run: |
           git checkout main
@@ -155,9 +145,6 @@ jobs:
           \`\`\`
           EOF
 
-      # ─────────────────────────────────────────────────────────────────────
-      # Publish
-      # ─────────────────────────────────────────────────────────────────────
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
@@ -201,11 +188,6 @@ jobs:
           - \`install-${GITHUB_REF_NAME}.sigstore.json\`
           EOF
 
-      # The releaser (blanketops/environments-bots, as the Releaser App)
-      # attaches the tag and the published release to the Release issue,
-      # closes it and sets it to Done. It runs even when a step above
-      # failed: it then finds no published release, says so on the issue,
-      # and leaves it open.
       - name: Releaser complete
         if: always()
         uses: blanketops/environments-bots/.github/actions/releaser@v0.1.1
