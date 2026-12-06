@@ -1,85 +1,198 @@
+# =============================================================================
+# release.yml — Publish a signed, attested GitHub Release with the installer
+#
+# Fires on push of a v* tag (finalize-release.yml creates it). Builds the
+# installer via `make build-installer` from the tagged commit, verifies it,
+# signs and attests it, reads the already-current CHANGELOG.md for release
+# notes, and publishes a GitHub Release with the installer attached.
+#
 # CHANGELOG.md is generated and committed by finalize-release.yml,
 # synchronously, before it merges main back into develop -- doing it there
 # instead of here closes a race where this workflow (triggered
 # asynchronously by the tag push) used to commit the changelog to main
 # after finalize-release.yml had already synced develop, leaving develop
-# permanently missing that commit.
+# permanently missing that commit. This workflow only reads it.
+#
+# Supply chain (keyless — Sigstore via this workflow's GitHub OIDC identity,
+# no long-lived signing keys):
+#   install.yaml + checksums.txt — SLSA build provenance via
+#   actions/attest-build-provenance. The signed Sigstore bundle is attached
+#   to the release as install-<tag>.sigstore.json, which the OpenSSF
+#   Scorecard Signed-Releases check recognises.
+#
+# Verify:
+#   gh attestation verify install.yaml -R blanketops/environments-install
+#
+# Trigger scope:
+#   push tags matching v*
+#
+# Secrets required:
+#   GITHUB_TOKEN              — release creation, attestations
+#   RELEASER_APP_CLIENT_ID    — Releaser App (blanketops/environments-bots)
+#   RELEASER_APP_PRIVATE_KEY  — Releaser App private key
+# =============================================================================
+
 name: Release
+
 on:
-    push:
-        tags:
-            - "v*"
+  push:
+    tags:
+      - "v*"
+
 permissions:
-    contents: write
+  contents: write       # create the release, upload assets
+  id-token: write       # Sigstore keyless signing via GitHub OIDC
+  attestations: write   # store build provenance on GitHub
+
+env:
+  INSTALLER: dist/install.yaml
+  GITCLIFF_VERSION: "2.13.0"
+
 jobs:
-    release:
-      runs-on: self-hosted
-      steps:
-        - name: Checkout tag
-          uses: actions/checkout@v7
-          with:
-            fetch-depth: 0
+  release:
+    name: Build, Verify, Attest, Release
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          
+      - name: Ensure Go installed
+        run: |
+          GO_VERSION=$(grep '^go ' go.mod | awk '{print $2}')
+          if [ ! -x "/usr/local/go/bin/go" ] || ! /usr/local/go/bin/go version | grep -q "go${GO_VERSION}"; then
+            echo "Installing Go $GO_VERSION"
+            cd /tmp
+            curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" -o go.tar.gz
+            sudo rm -rf /usr/local/go
+            sudo tar -C /usr/local -xzf go.tar.gz
+          fi
+          echo "/usr/local/go/bin" >> $GITHUB_PATH
+          go version
 
-        - name: Install git-cliff
-          run: |
-              GITCLIFF_VERSION="2.13.0"
-              curl -L "https://github.com/orhun/git-cliff/releases/download/v${GITCLIFF_VERSION}/git-cliff-${GITCLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" -o git-cliff.tar.gz
-              tar xzf git-cliff.tar.gz
-              sudo mv "git-cliff-${GITCLIFF_VERSION}/git-cliff" /usr/local/bin/git-cliff
-              rm -rf git-cliff.tar.gz "git-cliff-${GITCLIFF_VERSION}"
-              git-cliff --version
+      - name: Install git-cliff
+        run: |
+          if ! git-cliff --version 2>/dev/null | grep -q "${GITCLIFF_VERSION}"; then
+            cd /tmp
+            curl -fsSL "https://github.com/orhun/git-cliff/releases/download/v${GITCLIFF_VERSION}/git-cliff-${GITCLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" -o git-cliff.tar.gz
+            tar xzf git-cliff.tar.gz
+            sudo mv "git-cliff-${GITCLIFF_VERSION}/git-cliff" /usr/local/bin/git-cliff
+            rm -rf git-cliff.tar.gz "git-cliff-${GITCLIFF_VERSION}"
+          fi
+          git-cliff --version
 
-        - name: Build installer
-          run: make build-installer
+      - name: Build installer
+        run: make build-installer
 
-        - name: Verify installer
-          run: |
-              test -s dist/install.yaml
-              echo "CRDs: $(grep -c '^kind: CustomResourceDefinition' dist/install.yaml)"
-              ! grep -q 'controller:latest' dist/install.yaml || { echo "ERROR: unpinned image in installer"; exit 1; }
+      - name: Verify installer
+        id: verify
+        run: |
+          test -s "${INSTALLER}" || { echo "::error::${INSTALLER} is missing or empty"; exit 1; }
 
-        # finalize-release.yml already generated and committed CHANGELOG.md
-        # to main before tagging -- this just gets onto that tip.
-        - name: Checkout main
-          run: |
-              git checkout main
-              git pull origin main
+          if grep -qE 'image:\s*\S+:latest\b' "${INSTALLER}"; then
+            echo "::error::Unpinned :latest image in installer:"
+            grep -nE 'image:\s*\S+:latest\b' "${INSTALLER}"
+            exit 1
+          fi
 
-        - name: Generate release notes
-          run: git-cliff --config .cliff.toml --latest --output RELEASE_NOTES.md
+          CRDS=$(grep -c '^kind: CustomResourceDefinition' "${INSTALLER}" || true)
+          RESOURCES=$(grep -c '^kind:' "${INSTALLER}" || true)
+          IMAGES=$(grep -oE 'image:\s*\S+' "${INSTALLER}" | awk '{print $2}' | sort -u | tr '\n' ' ')
+          echo "crds=${CRDS}" >> "$GITHUB_OUTPUT"
+          echo "resources=${RESOURCES}" >> "$GITHUB_OUTPUT"
+          echo "images=${IMAGES}" >> "$GITHUB_OUTPUT"
+          echo "CRDs: ${CRDS}  Resources: ${RESOURCES}"
+          echo "Images: ${IMAGES}"
 
-        - name: Create GitHub Release
-          uses: softprops/action-gh-release@v3
-          with:
-            body_path: RELEASE_NOTES.md
-            files: |
-                  dist/install.yaml
-          env:
-            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Checksums
+        run: (cd dist && sha256sum install.yaml > checksums.txt && cat checksums.txt)
 
-        - name: Release Summary
-          run: |
-              cat >> $GITHUB_STEP_SUMMARY <<EOF
-              # 📦 GitHub Release Published
-              **Version:** \`${{ github.ref_name }}\`
-              ## Completed
-              - Built \`dist/install.yaml\` from tag ${{ github.ref_name }}
-              - Generated release notes from the already-current CHANGELOG.md
-              - Published GitHub Release with installer attached
-              ## Assets
-              - install.yaml ($(du -h dist/install.yaml | cut -f1), $(grep -c '^kind:' dist/install.yaml) resources)
-              EOF
+      - name: Attest installer provenance
+        id: attest
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: |
+            dist/install.yaml
+            dist/checksums.txt
 
-        # The releaser (blanketops/environments-bots, as the Releaser App)
-        # attaches the tag and the published release to the Release issue,
-        # closes it and sets it to Done. It runs even when a step above
-        # failed: it then finds no published release, says so on the issue,
-        # and leaves it open.
-        - name: Releaser complete
-          if: always()
-          uses: blanketops/environments-bots/.github/actions/releaser@v0.0.2
-          with:
-            command: complete
-            release: ${{ github.ref_name }}
-            app-id: ${{ secrets.RELEASER_APP_ID }}
-            private-key: ${{ secrets.RELEASER_APP_PRIVATE_KEY }}
+      - name: Stage signed provenance bundle
+        run: cp "${{ steps.attest.outputs.bundle-path }}" "dist/install-${GITHUB_REF_NAME}.sigstore.json"
+
+      - name: Checkout main
+        run: |
+          git checkout main
+          git pull origin main
+
+      - name: Generate release notes
+        run: |
+          git-cliff --config .cliff.toml --latest --output RELEASE_NOTES.md
+          cat >> RELEASE_NOTES.md <<EOF
+
+          ## Install
+
+          \`\`\`
+          kubectl apply -f https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/install.yaml
+          \`\`\`
+
+          ## Verify
+
+          \`install.yaml\` and \`checksums.txt\` carry signed SLSA build provenance:
+
+          \`\`\`
+          gh attestation verify install.yaml -R ${GITHUB_REPOSITORY}
+          \`\`\`
+          EOF
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          body_path: RELEASE_NOTES.md
+          files: |
+            dist/install.yaml
+            dist/checksums.txt
+            dist/install-${{ github.ref_name }}.sigstore.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Release Summary
+        if: always()
+        run: |
+          STATUS="${{ job.status == 'success' && '✅ Release published' || '❌ Release failed' }}"
+          ATTESTED="${{ steps.attest.outcome == 'success' && '✅' || '❌' }}"
+          SIZE=$( [ -f "${INSTALLER}" ] && du -h "${INSTALLER}" | cut -f1 || echo "n/a")
+          IMAGE_ROWS=$(for i in ${{ steps.verify.outputs.images }}; do echo "| \`$i\` |"; done)
+
+          cat >> "$GITHUB_STEP_SUMMARY" <<EOF
+          # 📦 Installer Release
+          **Status:** ${STATUS}
+          **Version:** \`${GITHUB_REF_NAME}\`
+
+          ## Installer
+          | Key | Value |
+          | --- | --- |
+          | File | \`install.yaml\` (${SIZE}) |
+          | CRDs | ${{ steps.verify.outputs.crds || 'n/a' }} |
+          | Resources | ${{ steps.verify.outputs.resources || 'n/a' }} |
+          | Provenance | ${ATTESTED} signed (Sigstore bundle attached) |
+
+          ## Images Referenced
+          | Image |
+          | --- |
+          ${IMAGE_ROWS}
+
+          ## Release Assets
+          - \`install.yaml\`
+          - \`checksums.txt\`
+          - \`install-${GITHUB_REF_NAME}.sigstore.json\`
+          EOF
+
+      - name: Releaser complete
+        if: always()
+        uses: blanketops/environments-bots/.github/actions/releaser@v0.1.1
+        with:
+          command: complete
+          release: ${{ github.ref_name }}
+          app-id: ${{ secrets.RELEASER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASER_APP_PRIVATE_KEY }}
