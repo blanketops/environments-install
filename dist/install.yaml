@@ -27,6 +27,7 @@ spec:
     plural: builds
     singular: build
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: Current lifecycle phase of the build
@@ -199,6 +200,7 @@ spec:
     plural: deployments
     singular: deployment
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The execution phase of the overall rollout
@@ -371,6 +373,7 @@ spec:
     plural: domains
     singular: domain
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The overall lifecycle phase of the domain mapping
@@ -547,6 +550,7 @@ spec:
     plural: environments
     singular: environment
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The aggregate health phase of the delivery chain
@@ -723,6 +727,7 @@ spec:
     plural: githubevents
     singular: githubevent
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The provider event action (e.g., PUSH, PULL_REQUEST)
@@ -904,6 +909,7 @@ spec:
     plural: gitrepositories
     singular: gitrepository
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: True if provider webhooks are registered and active
@@ -1079,6 +1085,7 @@ spec:
     plural: packages
     singular: package
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The current reconciliation phase of the package
@@ -1255,6 +1262,7 @@ spec:
     plural: routes
     singular: route
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The operational lifecycle phase of the network path
@@ -1435,6 +1443,7 @@ spec:
     plural: serviceunits
     singular: serviceunit
   scope: Namespaced
+  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The current deployment phase of the workload

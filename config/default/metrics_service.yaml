@@ -11,8 +11,8 @@ metadata:
     environments.blanketops.dev/type: dev
     environments.blanketops.dev/api-version: v0.4.4
     environments.blanketops.dev/contract-version: v0.6.8
-    environments.blanketops.dev/controller-version: v0.6.9
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/controller-version: v0.7.3
+    environments.blanketops.dev/operator-version: v1.1.0
   name: controller-manager-metrics-service
   namespace: system
 spec:
