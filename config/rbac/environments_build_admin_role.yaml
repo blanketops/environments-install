@@ -12,10 +12,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.4.4
-    environments.blanketops.dev/contract-version: v0.6.8
-    environments.blanketops.dev/controller-version: v0.7.3
-    environments.blanketops.dev/operator-version: v1.1.0
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
 
   name: environments-build-admin-role
 rules:

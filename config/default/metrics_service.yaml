@@ -9,10 +9,10 @@ metadata:
     app.kubernetes.io/version: v0.0.1
     environments.blanketops.dev/name: environment-sample
     environments.blanketops.dev/type: dev
-    environments.blanketops.dev/api-version: v0.4.4
-    environments.blanketops.dev/contract-version: v0.6.8
-    environments.blanketops.dev/controller-version: v0.7.3
-    environments.blanketops.dev/operator-version: v1.1.0
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: controller-manager-metrics-service
   namespace: system
 spec:
@@ -21,6 +21,10 @@ spec:
     port: 8443
     protocol: TCP
     targetPort: 8443
+  - name: grpcd
+    port: 5300
+    protocol: TCP
+    targetPort: 530
   selector:
     control-plane: controller-manager
     app.kubernetes.io/name: blanketops-environments
