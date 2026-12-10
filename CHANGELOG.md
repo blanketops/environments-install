@@ -1,3 +1,21 @@
+## [0.3.0] - 2026-12-10
+
+### 🐛 Bug Fixes
+
+- Repair corrupted environments_manager_role_binding.yaml (duplicate resources without separator)
+
+### ⚙️ Miscellaneous Tasks
+
+- Sync develop with main after release/v0.2.9
+- *(ci)* Bump actions/attest-build-provenance from 3 to 4
+- Sync RBAC, samples, and config from controller v0.6.9
+- Update manager kustomization
+- Final manager kustomization update
+- Update network policy for metrics traffic
+
+### 💼 Other
+
+- Merge release/v0.3.0 into main
 ## [0.2.9] - 2026-12-08
 
 ### 🐛 Bug Fixes
@@ -8,6 +26,7 @@
 
 - Update release.yml with SLSA attestation and Sigstore signing
 - Sync develop with main after release/v0.2.8
+- *(release)* Update changelog for v0.2.9 (#90)
 
 ### 💼 Other
 
