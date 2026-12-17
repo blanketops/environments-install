@@ -1,3 +1,14 @@
+## [0.3.1] - 2026-12-17
+
+### ⚙️ Miscellaneous Tasks
+
+- Sync develop with main after release/v0.3.0
+- Bump controller image to v0.7.5
+- Bump version annotations to current releases
+
+### 💼 Other
+
+- Merge release/v0.3.1 into main
 ## [0.3.0] - 2026-12-10
 
 ### 🐛 Bug Fixes
@@ -12,6 +23,7 @@
 - Update manager kustomization
 - Final manager kustomization update
 - Update network policy for metrics traffic
+- *(release)* Update changelog for v0.3.0 (#93)
 
 ### 💼 Other
 
