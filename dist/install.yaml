@@ -27,7 +27,6 @@ spec:
     plural: builds
     singular: build
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: Current lifecycle phase of the build
@@ -184,7 +183,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -200,7 +200,6 @@ spec:
     plural: deployments
     singular: deployment
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The execution phase of the overall rollout
@@ -357,7 +356,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -373,7 +373,6 @@ spec:
     plural: domains
     singular: domain
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The overall lifecycle phase of the domain mapping
@@ -534,7 +533,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -550,7 +550,6 @@ spec:
     plural: environments
     singular: environment
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The aggregate health phase of the delivery chain
@@ -711,7 +710,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -727,7 +727,6 @@ spec:
     plural: githubevents
     singular: githubevent
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The provider event action (e.g., PUSH, PULL_REQUEST)
@@ -893,7 +892,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -909,7 +909,6 @@ spec:
     plural: gitrepositories
     singular: gitrepository
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: True if provider webhooks are registered and active
@@ -1069,7 +1068,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -1085,7 +1085,6 @@ spec:
     plural: packages
     singular: package
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The current reconciliation phase of the package
@@ -1246,7 +1245,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -1262,7 +1262,6 @@ spec:
     plural: routes
     singular: route
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The operational lifecycle phase of the network path
@@ -1427,7 +1426,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -1443,7 +1443,6 @@ spec:
     plural: serviceunits
     singular: serviceunit
   scope: Namespaced
-  status: {}
   versions:
   - additionalPrinterColumns:
     - description: The current deployment phase of the workload
@@ -1604,7 +1603,8 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
+    subresources:
+      status: {}
 ---
 apiVersion: v1
 imagePullSecrets:
@@ -1615,10 +1615,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-controller-manager
   namespace: blanketops-environments
 ---
@@ -1629,10 +1629,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-leader-election-role
   namespace: blanketops-environments
 rules:
@@ -1675,10 +1675,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-build-admin-role
 rules:
 - apiGroups:
@@ -1701,10 +1701,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-build-editor-role
 rules:
 - apiGroups:
@@ -1733,10 +1733,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-build-viewer-role
 rules:
 - apiGroups:
@@ -1761,10 +1761,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-deployment-admin-role
 rules:
 - apiGroups:
@@ -1787,10 +1787,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-deployment-editor-role
 rules:
 - apiGroups:
@@ -1819,10 +1819,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-deployment-viewer-role
 rules:
 - apiGroups:
@@ -1847,10 +1847,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-environment-admin-role
 rules:
 - apiGroups:
@@ -1873,10 +1873,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-environment-editor-role
 rules:
 - apiGroups:
@@ -1905,10 +1905,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-environment-viewer-role
 rules:
 - apiGroups:
@@ -2196,10 +2196,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-package-admin-role
 rules:
 - apiGroups:
@@ -2222,10 +2222,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-package-editor-role
 rules:
 - apiGroups:
@@ -2254,10 +2254,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-package-viewer-role
 rules:
 - apiGroups:
@@ -2282,10 +2282,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-serviceunit-admin-role
 rules:
 - apiGroups:
@@ -2308,10 +2308,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-serviceunit-editor-role
 rules:
 - apiGroups:
@@ -2340,10 +2340,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-environments-serviceunit-viewer-role
 rules:
 - apiGroups:
@@ -2368,10 +2368,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-events-githubevent-editor-role
 rules:
 - apiGroups:
@@ -2400,10 +2400,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-events-githubevent-viewer-role
 rules:
 - apiGroups:
@@ -2970,10 +2970,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-networks-domain-admin-role
 rules:
 - apiGroups:
@@ -2996,10 +2996,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-networks-domain-editor-role
 rules:
 - apiGroups:
@@ -3028,10 +3028,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-networks-domain-viewer-role
 rules:
 - apiGroups:
@@ -3140,10 +3140,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-networks-route-admin-role
 rules:
 - apiGroups:
@@ -3166,10 +3166,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-networks-route-editor-role
 rules:
 - apiGroups:
@@ -3198,10 +3198,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-networks-route-viewer-role
 rules:
 - apiGroups:
@@ -3256,10 +3256,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-package-deployer-role
 rules:
 - apiGroups:
@@ -3347,10 +3347,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-results-environmentresult-admin-role
 rules:
 - apiGroups:
@@ -3373,10 +3373,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-results-environmentresult-editor-role
 rules:
 - apiGroups:
@@ -3405,10 +3405,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-results-environmentresult-viewer-role
 rules:
 - apiGroups:
@@ -3433,10 +3433,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-sources-gitrepository-admin-role
 rules:
 - apiGroups:
@@ -3459,10 +3459,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-sources-gitrepository-editor-role
 rules:
 - apiGroups:
@@ -3491,10 +3491,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-sources-gitrepository-viewer-role
 rules:
 - apiGroups:
@@ -3600,10 +3600,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-leader-election-rolebinding
   namespace: blanketops-environments
 roleRef:
@@ -3654,10 +3654,10 @@ metadata:
     app.kubernetes.io/name: blanketops-environments
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
   name: blanketops-environments-manager-rolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -3738,11 +3738,11 @@ metadata:
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
     control-plane: controller-manager
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
     environments.blanketops.dev/name: environment-sample
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/operator-version: v1.2.0
     environments.blanketops.dev/type: dev
   name: blanketops-environments-controller-manager-metrics-service
   namespace: blanketops-environments
@@ -3752,6 +3752,10 @@ spec:
     port: 8443
     protocol: TCP
     targetPort: 8443
+  - name: grpcd
+    port: 5300
+    protocol: TCP
+    targetPort: 530
   selector:
     app.kubernetes.io/name: blanketops-environments
     control-plane: controller-manager
@@ -3821,7 +3825,9 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.name
-        image: ghcr.io/blanketops/environments-controller:v0.7.0
+        - name: HOME
+          value: /tmp
+        image: ghcr.io/blanketops/environments-controller:v0.7.5
         livenessProbe:
           httpGet:
             path: /healthz
@@ -3849,14 +3855,60 @@ spec:
             drop:
             - ALL
           readOnlyRootFilesystem: true
-        volumeMounts: []
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
       securityContext:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: blanketops-environments-controller-manager
       terminationGracePeriodSeconds: 10
-      volumes: []
+      volumes:
+      - emptyDir: {}
+        name: tmp
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: blanketops-environments
+    app.kubernetes.io/part-of: blanketops
+    app.kubernetes.io/version: v0.0.1
+    control-plane: controller-manager
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/name: environment-sample
+    environments.blanketops.dev/operator-version: v1.2.0
+    environments.blanketops.dev/type: dev
+  name: blanketops-environments-controller-manager-metrics-monitor
+  namespace: blanketops-environments
+spec:
+  endpoints:
+  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+    path: /metrics
+    port: https
+    scheme: https
+    tlsConfig:
+      ca:
+        secret:
+          key: ca.crt
+          name: metrics-server-cert
+      cert:
+        secret:
+          key: tls.crt
+          name: metrics-server-cert
+      insecureSkipVerify: false
+      keySecret:
+        key: tls.key
+        name: metrics-server-cert
+      serverName: SERVICE_NAME.SERVICE_NAMESPACE.svc
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: blanketops-environments
+      control-plane: controller-manager
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -3867,10 +3919,10 @@ metadata:
     app.kubernetes.io/part-of: blanketops
     app.kubernetes.io/version: v0.0.1
     control-plane: controller-manager
-    environments.blanketops.dev/api-version: v0.3.0
-    environments.blanketops.dev/contract-version: v0.5.7
-    environments.blanketops.dev/controller-version: v0.6.5
-    environments.blanketops.dev/operator-version: v0.8.7
+    environments.blanketops.dev/api-version: v0.4.6
+    environments.blanketops.dev/contract-version: v0.7.3
+    environments.blanketops.dev/controller-version: v0.7.4
+    environments.blanketops.dev/operator-version: v1.2.0
     environments.blanketops.dev/type: dev
   name: blanketops-environments-allow-metrics-traffic
   namespace: blanketops-environments
